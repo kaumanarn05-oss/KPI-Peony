@@ -1,0 +1,52 @@
+/* ==========================================================================
+   PEONIA BEAUTY — HR & KPI PERFORMANCE SYSTEM STYLESHEET
+   ========================================================================== */
+
+body {
+  background: radial-gradient(circle at top left, #FFF0F5 0%, #FFFDFB 45%, #FFF5F8 100%);
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 208, 224, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(225, 29, 99, 0.08);
+}
+
+.soft-shadow {
+  box-shadow: 0 8px 24px -6px rgba(244, 63, 126, 0.12);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF5F8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFA8C6;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F43F7E;
+}
+
+/* Gaya Cetak / Export PDF Laporan & Slip Gaji */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .glass-card {
+    box-shadow: none !important;
+    border: 1px solid #E2E8F0 !important;
+  }
+}

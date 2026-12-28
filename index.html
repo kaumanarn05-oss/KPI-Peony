@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peonia Beauty — HR & KPI Performance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            peonia: {
+              50: '#FFF5F8', 100: '#FFE8F0', 200: '#FFD0E0', 300: '#FFA8C6',
+              400: '#FF70A2', 500: '#F43F7E', 600: '#E11D63', 700: '#BE124E',
+              800: '#9D1343', 900: '#83143B',
+            },
+            cream: '#FFFDFB',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="text-slate-800 antialiased selection:bg-peonia-200 selection:text-peonia-900">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PORTAL LOGIN (RBAC KETAT - TANPA AKSES CEPAT)                 -->
+  <!-- ===================================================================== -->
+  <section id="login-view" class="min-h-screen flex items-center justify-center p-4 md:p-8 relative overflow-hidden">
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-[2rem] overflow-hidden shadow-2xl shadow-peonia-900/10 border border-white bg-white/85 backdrop-blur-xl">
+
+      <!-- Left Panel: Branding -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-peonia-600 via-peonia-500 to-rose-400 p-8 md:p-10 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/25 mb-6">
+            <i data-lucide="sparkles" class="w-4 h-4 text-pink-100"></i>
+            <span class="text-xs font-semibold tracking-wider uppercase">Peonia Beauty HRIS</span>
+          </div>
+          <h1 class="font-serif text-3xl md:text-4xl font-bold leading-tight mb-3">
+            Sistem Penilaian Kinerja &amp; KPI
+          </h1>
+          <p class="text-pink-100 text-sm leading-relaxed">
+            Platform evaluasi objektif terintegrasi <strong>Live Attendance</strong>, <strong>Time Off</strong>, dan kalkulasi otomatis <strong>KPI 60 / 20 / 20</strong>.
+          </p>
+        </div>
+
+        <div class="relative z-10 my-8 space-y-3">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex items-center gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs text-pink-100">KPI 1 • Bobot 60%</div>
+              <div class="text-sm font-semibold">Penjualan &amp; Pencapaian Target</div>
+            </div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex items-center gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="clock-check" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs text-pink-100">KPI 2 • Bobot 20%</div>
+              <div class="text-sm font-semibold">Kedisiplinan &amp; Kehadiran</div>
+            </div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex items-center gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs text-pink-100">KPI 3 • Bobot 20%</div>
+              <div class="text-sm font-semibold">Kepatuhan Input Laporan Harian</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 text-xs text-pink-100/80 flex items-center justify-between pt-4 border-t border-white/15">
+          <span>© 2026 Peonia Beauty Indonesia</span>
+          <span>HRIS &amp; KPI v2.5</span>
+        </div>
+      </div>
+
+      <!-- Right Panel: Login Form Only -->
+      <div class="lg:col-span-7 p-8 md:p-10 flex flex-col justify-center">
+        <div class="max-w-md mx-auto w-full">
+          <div class="mb-7">
+            <span class="text-xs font-bold uppercase tracking-widest text-peonia-600">Portal Masuk Karyawan</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Selamat Datang Kembali</h2>
+            <p class="text-sm text-slate-500 mt-1">Silakan masuk menggunakan email dan kata sandi akun sesuai peran Anda.</p>
+          </div>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username / Email Perusahaan</label>
+              <div class="relative">
+                <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="login-email" type="text" required placeholder="nama@peoniabeauty.id atau ID (mis. EMP-001)"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-peonia-400 focus:ring-4 focus:ring-peonia-100 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="login-password" type="password" required placeholder="••••••••"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-peonia-400 focus:ring-4 focus:ring-peonia-100 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Peran (Role)</label>
+              <div class="relative">
+                <i data-lucide="shield" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <select id="login-role" required
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-peonia-400 focus:ring-4 focus:ring-peonia-100 outline-none text-sm transition cursor-pointer">
+                  <option value="" disabled selected>Pilih peran akun...</option>
+                  <option value="pegawai">Pegawai (Beauty Advisor)</option>
+                  <option value="atasan">Atasan (Store Manager)</option>
+                  <option value="hr">HR Admin</option>
+                  <option value="admin">Administrator</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="login-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></div>
+
+            <button type="submit"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-peonia-600 to-peonia-500 hover:from-peonia-700 hover:to-peonia-600 text-white font-semibold text-sm shadow-lg shadow-peonia-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>Masuk ke Sistem HR &amp; KPI</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <div class="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-4 h-4 text-peonia-600 shrink-0 mt-0.5"></i>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Akses sistem dibatasi berdasarkan peran (<strong>RBAC</strong>). Jika mengalami kendala akun atau lupa kata sandi, silakan hubungi <strong>Administrator Sistem</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: MAIN APPLICATION SHELL                                        -->
+  <!-- ===================================================================== -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- SIDEBAR -->
+    <aside class="w-full lg:w-72 bg-white/90 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-peonia-100 flex flex-col justify-between shrink-0 no-print">
+      <div>
+        <div class="p-6 border-b border-peonia-100/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-peonia-500 to-rose-400 text-white flex items-center justify-center shadow-md shadow-peonia-500/25">
+              <i data-lucide="flower-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-serif font-bold text-lg text-slate-900 leading-none">Peonia Beauty</div>
+              <div class="text-[11px] font-semibold text-peonia-600 tracking-wide mt-1">HR &amp; KPI System</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile Card -->
+        <div class="p-4 mx-4 mt-4 rounded-2xl bg-gradient-to-br from-peonia-50 to-rose-50/70 border border-peonia-100">
+          <div class="flex items-center gap-3">
+            <div id="sidebar-avatar" class="w-11 h-11 rounded-full bg-peonia-600 text-white font-bold flex items-center justify-center text-sm shrink-0">KA</div>
+            <div class="min-w-0">
+              <div id="sidebar-name" class="font-bold text-sm text-slate-900 truncate">Keysha Adelia Shafira</div>
+              <div id="sidebar-jabatan" class="text-xs text-slate-500 truncate">HR &amp; People Partner</div>
+              <span id="sidebar-role-badge" class="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-600 text-white">HR Admin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav id="sidebar-nav" class="p-4 space-y-1.5"></nav>
+      </div>
+
+      <!-- Bottom Logout Only -->
+      <div class="p-4 border-t border-peonia-100/80">
+        <button onclick="logout()"
+          class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-100 transition flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Keluar dari Sistem</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-white/80 backdrop-blur-md border-b border-peonia-100/80 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30 no-print">
+        <div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>Peonia Beauty Store — Bandung Flagship</span>
+            <span>•</span>
+            <span id="header-date" class="text-peonia-600 font-medium">Senin, 14 Desember 2026</span>
+          </div>
+          <h1 id="page-title" class="text-xl font-bold text-slate-900 mt-0.5">Executive HR &amp; KPI</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 bg-peonia-50 border border-peonia-200/80 rounded-xl px-3 py-1.5">
+            <i data-lucide="calendar" class="w-4 h-4 text-peonia-600"></i>
+            <span class="text-xs font-semibold text-slate-600">Periode:</span>
+            <select id="period-select" onchange="changePeriod(this.value)"
+              class="bg-transparent text-xs font-bold text-peonia-700 outline-none cursor-pointer">
+              <option value="2026-12">Desember 2026 (Aktif)</option>
+              <option value="2026-11">November 2026</option>
+              <option value="2026-10">Oktober 2026</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Company Announcement Banner -->
+      <div id="announcement-banner" class="px-6 pt-5 pb-0 no-print"></div>
+
+      <!-- Dynamic Workspace Container -->
+      <div id="workspace" class="p-6 max-w-7xl w-full mx-auto space-y-6"></div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER DETAIL DRAWER (RINCIAN KPI & KEPUTUSAN HR)                 -->
+  <!-- ===================================================================== -->
+  <div id="detail-drawer-backdrop" onclick="closeDetailDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden transition-opacity no-print"></div>
+  <aside id="detail-drawer" class="fixed top-0 right-0 h-full w-full max-w-xl bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col no-print">
+    <div class="p-6 border-b border-peonia-100 flex items-center justify-between bg-peonia-50/60">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-peonia-600">Audit Rincian &amp; Keputusan HR</span>
+        <h3 id="drawer-title" class="text-lg font-bold text-slate-900">Detail KPI Karyawan</h3>
+      </div>
+      <button onclick="closeDetailDrawer()" class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-800 cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="drawer-body" class="p-6 overflow-y-auto flex-1 space-y-6"></div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: EDIT PENGUMUMAN TOKO (KHUSUS HR ADMIN)                         -->
+  <!-- ===================================================================== -->
+  <div id="announcement-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-peonia-100">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-peonia-100 text-peonia-600 flex items-center justify-center">
+            <i data-lucide="megaphone" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900">Kelola Pengumuman Toko</h3>
+            <p class="text-xs text-slate-500">Tampil di dashboard seluruh karyawan &amp; atasan</p>
+          </div>
+        </div>
+        <button onclick="closeAnnouncementModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="saveAnnouncement(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Pengumuman</label>
+          <input id="ann-title-input" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Memo / Informasi</label>
+          <textarea id="ann-body-input" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAnnouncementModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-peonia-600 hover:bg-peonia-700 text-white text-xs font-bold cursor-pointer">Terbitkan Pengumuman</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: TAMBAH / EDIT DATA KARYAWAN (KHUSUS ADMIN)                     -->
+  <!-- ===================================================================== -->
+  <div id="user-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-peonia-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="user-modal-title" class="font-bold text-slate-900">Tambah Data Karyawan</h3>
+            <p class="text-xs text-slate-500">Kelola akun login, peran, dan profil karyawan</p>
+          </div>
+        </div>
+        <button onclick="closeUserModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="saveUser(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="user-edit-original-id" value="" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ID Karyawan</label>
+            <input id="user-id-input" type="text" required placeholder="EMP-004" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Peran (Role)</label>
+            <select id="user-role-input" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400 bg-white">
+              <option value="pegawai">Pegawai</option>
+              <option value="atasan">Atasan</option>
+              <option value="hr">HR Admin</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+          <input id="user-nama-input" type="text" required placeholder="Contoh: Nadia Putri" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Username / Email</label>
+            <input id="user-email-input" type="text" required placeholder="nadia@peoniabeauty.id" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi</label>
+            <input id="user-password-input" type="text" required placeholder="123" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan</label>
+            <input id="user-jabatan-input" type="text" required placeholder="Beauty Advisor" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Bergabung</label>
+            <input id="user-joindate-input" type="text" required placeholder="28 Des 2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-peonia-400" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeUserModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-peonia-600 hover:bg-peonia-700 text-white text-xs font-bold cursor-pointer">Simpan Data Karyawan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PRATINJAU BUKTI INPUTAN HARIAN (STRUK / FOTO / PDF)            -->
+  <!-- ===================================================================== -->
+  <div id="proof-modal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-peonia-100 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-peonia-100 text-peonia-600 flex items-center justify-center">
+            <i data-lucide="file-image" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="proof-modal-title" class="font-bold text-slate-900 text-sm">Bukti Penjualan Harian</h3>
+            <p id="proof-modal-subtitle" class="text-xs text-slate-500">Verifikasi lampiran dari karyawan</p>
+          </div>
+        </div>
+        <button onclick="closeProofModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="proof-modal-body" class="mt-4 overflow-y-auto flex-1 flex flex-col items-center justify-center"></div>
+      <div class="flex justify-end gap-2 pt-4 mt-4 border-t border-slate-100 shrink-0">
+        <button type="button" onclick="closeProofModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
